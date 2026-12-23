@@ -1,0 +1,8 @@
+{
+  "name": "compendium-kindle",
+  "private": true,
+  "description": "Renders the compendium's math to images for the Kindle EPUB build.",
+  "dependencies": {
+    "mathjax-full": "3.2.2"
+  }
+}

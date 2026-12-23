@@ -4,6 +4,8 @@
 
 **Read online**: [henryndubuaku.github.io/intelligent-systems-compendium](https://henryndubuaku.github.io/intelligent-systems-compendium/)
 
+**Read on a Kindle**: build an EPUB with readable math, see [kindle/README.md](https://github.com/HenryNdubuaku/intelligent-systems-compendium/blob/main/kindle/README.md)
+
 <a href="https://trendshift.io/repositories/21344?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-21344" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/21344" alt="HenryNdubuaku%2Fintelligent-systems-compendium | Trendshift" width="250" height="55"/></a>
 
 ## Overview

@@ -9,6 +9,14 @@
 - License: Open source educational resource
 - Audience: AI/ML engineers, researchers, and students who want deep understanding
 
+## Kindle edition
+- [kindle/README.md](kindle/README.md): Build an EPUB for a Kindle (tuned for the Paperwhite). Every equation is drawn with MathJax as an image, so the math stays readable.
+- Needs: Python 3.9+, Node.js 18+, pandoc, rsvg-convert (librsvg), pngquant. macOS: `brew install pandoc librsvg pngquant node`. Debian/Ubuntu: `sudo apt install pandoc librsvg2-bin pngquant nodejs npm`.
+- Run from the repo root: `(cd kindle && npm install)` once, then `python3 kindle/build.py`. Output: `kindle/intelligent-systems-compendium.epub` (about 19 MB, about one minute).
+- Some chapters only: `python3 kindle/build.py --chapters 'chapter 0[1-5] ' -o maths.epub` (a regex on the chapter folder names).
+- Send the EPUB with Amazon's Send to Kindle (app, web page, or email to the Kindle's @kindle.com address, 50 MB limit).
+- The build prints any equation it could not draw; those appear in the book as TeX.
+
 ## Chapters
 
 ### Chapter 1: Vectors

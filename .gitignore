@@ -5,3 +5,7 @@ mkdocs-local.yml
 mcp/node_modules/
 mcp/package-lock.json
 .cache/
+kindle/build/
+kindle/node_modules/
+kindle/package-lock.json
+kindle/*.epub
