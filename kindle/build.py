@@ -101,6 +101,26 @@ def walk(x, fn):
     return x
 
 
+def clean(x):
+    """Make the AST safe for Kindle conversion, which rejects a book with invalid XHTML.
+
+    A stray tag in the text, such as <where>, becomes plain text. HTML comments go away.
+    A link to a file that is not in the book becomes plain text.
+    """
+    if isinstance(x, list):
+        return [clean(v) for v in x if not (isinstance(v, dict) and v.get("t") in ("RawInline", "RawBlock")
+                                            and v["c"][1].lstrip().startswith("<!--"))]
+    if isinstance(x, dict):
+        if x.get("t") == "RawInline":
+            return {"t": "Str", "c": x["c"][1]}
+        if x.get("t") == "RawBlock":
+            return {"t": "Para", "c": [{"t": "Str", "c": x["c"][1]}]}
+        if x.get("t") == "Link" and not re.match(r"(https?:|mailto:|#)", x["c"][2][0]):
+            return {"t": "Span", "c": [["", [], []], clean(x["c"][1])]}
+        return {k: clean(v) for k, v in x.items()}
+    return x
+
+
 def math_key(node):
     display = node["c"][0]["t"] == "DisplayMath"
     tex = node["c"][1]
@@ -158,6 +178,7 @@ def main():
     ast = json.loads(subprocess.run(
         ["pandoc", os.path.join(BUILD, "book.md"), "-f", "markdown+tex_math_dollars", "-t", "json"],
         capture_output=True, text=True, check=True).stdout)
+    ast = clean(ast)
     sizes = render_math(ast)
 
     failed = []
